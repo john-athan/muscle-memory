@@ -95,3 +95,12 @@ test('the store listing short description fits', () => {
   assert.ok(line.trim().length <= 132,
     `short description is ${line.trim().length} characters, over the 132 limit`);
 });
+
+test('every extension URL the worker opens is a file that ships', () => {
+  // src/ is the extension root since the layout change, so a path that still
+  // starts with src/ opens a missing page and the welcome tab is blank.
+  const worker = fs.readFileSync(path.join(root, 'src', 'background.js'), 'utf8');
+  for (const m of worker.matchAll(/getURL\('([^'?]+)/g)) {
+    assert.ok(fs.existsSync(path.join(root, 'src', m[1])), `${m[1]} is not in src/`);
+  }
+});
