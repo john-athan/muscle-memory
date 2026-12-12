@@ -6,6 +6,8 @@ GitHub release notes.
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-12-12
+
 ### Fixed
 - The welcome page that opens on first install pointed at the old `src/` path since the layout change and opened blank.
 
