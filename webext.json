@@ -1,5 +1,6 @@
 {
   "zip": "muscle-memory.zip",
+  "storeId": "kdgadmmgencajhaikjhmoalccfabklgp",
   "hosts": [],
   "contentScripts": ["https://www.figma.com/*"],
   "allow": {},
