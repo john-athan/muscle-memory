@@ -15,7 +15,7 @@
   },
   "storeIcon": "screenshots/store-icon.png",
   "render": {
-    "iconCommand": "cd tools/icons && cargo run --locked --release",
+    "iconCommand": "node tools/icons.mjs",
     "pages": [
       {"group": "store-icon", "from": "meta/store-icon.html", "to": "screenshots/store-icon.png", "size": [128, 128], "transparent": true},
       {"group": "promo", "from": "meta/promo-small.html", "to": "screenshots/store-promo-small.png", "size": [440, 280]},

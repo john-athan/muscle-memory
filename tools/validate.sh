@@ -3,8 +3,8 @@
 # muscle-memory`, or from CI, which calls this file and nothing else, one part
 # per job:
 #   tools/validate.sh              both parts
-#   tools/validate.sh extension    the extension itself (needs node)
-#   tools/validate.sh icons        the icon generator (needs cargo)
+#   tools/validate.sh extension    the extension itself
+#   tools/validate.sh icons        the committed icons
 #
 # The checks every extension in the fleet shares live in tools/webext.mjs,
 # which oss-kit owns; what is particular to this one is in webext.json and
@@ -29,23 +29,10 @@ for part in $parts; do
       node --test test/ || fail=1
       ;;
     icons)
-      # The PNGs are committed so that loading the extension needs no
-      # toolchain. That is only safe if they cannot drift from the generator.
-      # The toolchain is pinned in tools/icons/rust-toolchain.toml so a codegen
-      # change cannot move a pixel; --locked checks against pinned dependencies;
-      # `git status` rather than `git diff` so a new size shows up as untracked.
-      step "icon generator: fmt and clippy"
-      (cd tools/icons && cargo fmt --check && cargo clippy --locked -- -D warnings) || fail=1
+      # The PNGs are committed so that loading the extension runs nothing. That is only safe if they cannot drift
+      # from the generator, so their pixels are compared with what it draws.
       step "the committed icons are what the generator produces"
-      (cd tools/icons && cargo run --locked --release) || fail=1
-      if [ -n "$(git status --porcelain -- src/icons)" ]; then
-        echo "FAILED: the generator's output no longer matches the committed icons."
-        echo "After a dependency or toolchain bump: regenerate, look at them, commit."
-        git status --porcelain -- src/icons
-        fail=1
-      else
-        echo "ok"
-      fi
+      if node tools/icons.mjs --check; then echo "ok"; else fail=1; fi
       ;;
     *) echo "unknown part: $part (extension, icons)"; exit 2 ;;
   esac

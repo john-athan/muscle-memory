@@ -19,7 +19,7 @@
 #   icons      [{ "from": "meta/icon.svg", "sizes": [48, 128] }, ...]
 #              svg -> icons/icon<size>.png, drawn into a transparent square.
 #   iconCommand  a command that makes the icons instead, run from the repo
-#              root (muscle-memory draws them with its own Rust crate).
+#              root (muscle-memory draws them with tools/icons.mjs).
 #   storeIcon  { "from": "meta/icon.svg", "inset": 16 }, written to the path
 #              webext.json "storeIcon" names. The store wants 96 px of artwork
 #              in a 128 px frame: the console draws its own shadow and

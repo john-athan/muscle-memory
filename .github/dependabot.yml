@@ -16,16 +16,3 @@ updates:
       github-actions:
         patterns: ["*"]
         update-types: ["major", "minor", "patch"]
-
-  - package-ecosystem: "cargo"
-    directory: "/tools/icons"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-      time: "06:00"
-      timezone: "Europe/Berlin"
-    open-pull-requests-limit: 1
-    groups:
-      cargo:
-        patterns: ["*"]
-        update-types: ["major", "minor", "patch"]
